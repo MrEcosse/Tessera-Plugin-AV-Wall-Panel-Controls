@@ -60,7 +60,9 @@ Give a key an action and it appears; leave it empty and it is left out. The keys
 in the middle of the tile. The tile is one cell at least and grows as wide as the page, but never taller than one row.
 On a tile too narrow for the keys side by side, they wrap onto two or three rows.
 
-Eject is not in Tessera's icon set yet, so its key shows the word **Eject**; it will take the icon when the set has it.
+Eject is not in Tessera's fixed icon set, so its key shows the word **Eject**. For the eject symbol instead, add the
+`eject` icon to the screen: **Screen settings > Icons** (Tessera 0.4.98 or later), then build the screen. A screen with
+4 MB of flash, such as the CYD, has no room for icons of its own and keeps the word.
 
 Actions for each key, for example:
 
