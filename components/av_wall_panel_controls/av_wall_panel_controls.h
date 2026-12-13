@@ -22,6 +22,15 @@ inline bool run_action(const char *service, const char *entity, const char *key,
   return tessera::action(service, entity, fields);
 }
 
+// Whether the screen has this icon in this face: Tessera's set, or one of the screen's own icons (Screen settings, Icons;
+// Tessera 0.4.98), which go into the same fonts. A screen with 4 MB of flash has the set only.
+inline bool has_icon(tessera::Font face, uint32_t codepoint) {
+  const lv_font_t *font = tessera::ui::font(face);
+  lv_font_glyph_dsc_t dsc;
+  // LVGL answers yes with a placeholder box for a glyph that no font has: that is a no.
+  return font && lv_font_get_glyph_dsc(font, &dsc, codepoint, 0) && !dsc.is_placeholder;
+}
+
 class AvWallPanelControls : public Component, public tessera::Plugin {
  public:
   void setup() override;

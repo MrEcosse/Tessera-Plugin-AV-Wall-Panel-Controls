@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Transport controls: Eject shows the eject icon on a screen that has it among its own icons (Screen settings, Icons;
+  Tessera 0.4.98), and the word everywhere else, as before.
+
 ## 0.1.1
 
 - Builds on Tessera 0.4.91 and later (plugin API 0.24), which took away the key and value form of `tessera::action`.

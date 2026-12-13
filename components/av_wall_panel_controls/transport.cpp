@@ -13,20 +13,21 @@ using tessera::Tone;
 namespace ui = tessera::ui;
 
 // The keys in the order they always stand in, by their option in the manifest. Their icons are Material Design Icons
-// of Tessera's set. Eject is not in it yet, so its key says the word instead, on an ordinary label; when the set has
-// mdi-eject (0xF01EA), its glyph goes here and the word goes.
+// of Tessera's set, but for Eject's: mdi-eject is not in the set, so the key shows it only on a screen that has it among
+// its own icons (Screen settings, Icons; Tessera 0.4.98), and says the word everywhere else.
 struct KeyKind {
   const char *option;
-  uint32_t glyph;   // 0: the word (eject_word)
+  uint32_t glyph;
+  bool own;  // an icon a screen has only when it was added there; else the word (eject_word)
 };
 static constexpr KeyKind KINDS[] = {
-    {"previous", 0xF04AE},    // skip-previous
-    {"stop", 0xF04DB},        // stop
-    {"play", 0xF040A},        // play
-    {"pause", 0xF03E4},       // pause
-    {"play_pause", 0xF040E},  // play-pause
-    {"next", 0xF04AD},        // skip-next
-    {"eject", 0},             // eject
+    {"previous", 0xF04AE, false},    // skip-previous
+    {"stop", 0xF04DB, false},        // stop
+    {"play", 0xF040A, false},        // play
+    {"pause", 0xF03E4, false},       // pause
+    {"play_pause", 0xF040E, false},  // play-pause
+    {"next", 0xF04AD, false},        // skip-next
+    {"eject", 0xF01EA, true},        // eject
 };
 static constexpr int KIND_COUNT = sizeof(KINDS) / sizeof(KINDS[0]);
 enum Kind { PREVIOUS, STOP, PLAY, PAUSE, PLAY_PAUSE, NEXT, EJECT };
@@ -103,8 +104,6 @@ class KeysTile : public tessera::Tile {
     // The largest icon that leaves the key a margin.
     const int room = std::min(kw_, kh) * 3 / 4;
     const Font face = ui::text_width(ui::icon(0xF040A), Font::ICON) <= room ? Font::ICON : Font::ICON_SMALL;
-    const int glyph = std::min(ui::text_width(ui::icon(0xF040A), face), std::min(kw_, kh));
-    const int line = ui::line_height(face);
 
     for (int i = 0; i < count_; ++i) {
       Key &key = keys_[i];
@@ -112,11 +111,19 @@ class KeysTile : public tessera::Tile {
       lv_obj_set_size(key.block, kw_, kh);
       lv_obj_set_pos(key.block, row_left_[i / per_] + (i % per_) * (kw_ + gap_), top_ + (i / per_) * (kh_ + gap_));
       lv_obj_set_style_radius(key.block, radius, 0);
-      if (KINDS[key.kind].glyph) {
-        key.icon = ui::label(key.block, face, theme::INK);
+      // An icon of the screen's own in the face the others take, else in the small one, else the word.
+      const KeyKind &kind = KINDS[key.kind];
+      Font icon_face = face;
+      bool icon = !kind.own || has_icon(face, kind.glyph);
+      if (!icon && face == Font::ICON && has_icon(Font::ICON_SMALL, kind.glyph)) {
+        icon_face = Font::ICON_SMALL;
+        icon = true;
+      }
+      if (icon) {
+        key.icon = ui::label(key.block, icon_face, theme::INK);
         lv_obj_set_width(key.icon, kw_);
         lv_obj_set_style_text_align(key.icon, LV_TEXT_ALIGN_CENTER, 0);
-        lv_obj_set_pos(key.icon, 0, (kh - line) / 2);
+        lv_obj_set_pos(key.icon, 0, (kh - ui::line_height(icon_face)) / 2);
         ui::set_text(key.icon, ui::icon(KINDS[key.kind].glyph));
       } else {
         // The word, in the larger face where it fits the key and the smaller where it does not; cut on a tiny key.
