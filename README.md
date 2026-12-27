@@ -18,7 +18,8 @@ The plugin adds five tiles to Tessera, to use side by side on one panel or one a
 They are **bespoke**: every key runs exactly the Home Assistant action you type, on exactly the entity you choose (the
 selector grid takes its options and actions from the entity itself). So they work with anything Home Assistant can
 reach, including devices where Tessera's built-in tiles and remote card do not fit: an IR or Broadlink blaster, a
-Harmony hub, a streamer behind a script, a projector on a serial bridge, an LG webOS or Samsung TV. The keyed tiles share
+Harmony hub, a streamer behind a script, a projector on a serial bridge, an LG webOS or Samsung TV. They can also be
+[a WHARP remote](#as-a-wharp-remote), where one set of keys works for every activity. The keyed tiles share
 one way of writing an action, so learning one means knowing them all, and every tile starts at one cell so it fits any
 layout. Keys are never smaller than a finger allows on that screen; a larger tile gives them more room.
 
@@ -331,7 +332,7 @@ those options and an automation that acts on it when it changes.
 ### Example: activities, Harmony-style
 
 Keep the activities of a room in an `input_select` helper (Off, Watch TV, Watch Blu-ray, Music) and let an automation, or
-a blueprint such as WHARP's Start Activity, start the activity when the helper changes: turn the devices on, switch the
+a blueprint such as [WHARP's](#as-a-wharp-remote) Start Activity, start the activity when the helper changes: turn the devices on, switch the
 inputs, set the volume. Point a Selector grid at the helper, leave out `Off` if you have a separate power key, and every
 activity is one tap away on the wall. The key of the activity that is running stays lit, whether it was started from the
 panel, from a remote or by an automation.
@@ -345,6 +346,22 @@ panel, from a remote or by an automation.
 - The keys go grey while the entity is unavailable. Many TVs give no inputs while they are off; the tile then says there
   are no options to show until the TV is on.
 - Works on every board, the CYD included. Where a tile is small, it shows fewer options a page; give it more room.
+
+## As a WHARP remote
+
+[WHARP](https://github.com/MrEcosse/WHARP) is an activity-based universal remote for Home Assistant. With it, one panel works for every activity: the keys say what was pressed (`play_pause`, `up`, `volume_up`), and WHARP sends it to whatever device is in use. Change the TV, or add an activity, and the panel stays as it is.
+
+Give each key the room's WHARP - Send Key script and a WHARP key name:
+
+| Tile | Example |
+|---|---|
+| Transport, D-pad, volume and channel | `script.wharp_lounge key=play_pause` |
+| Number pad, sending **Each digit** | `script.wharp_lounge key={digit}` |
+| Selector grid | Choose WHARP's Activity Selector as the entity; there is nothing to type |
+
+The script needs its **Default remote name** filled in, because a key can send only one field. WHARP's [Tessera wall panels](https://github.com/MrEcosse/WHARP/blob/main/docs/software-remote.md#tessera-wall-panels) guide has the setup and the text for every key.
+
+The panel works alongside WHARP's other remotes in the same room: a handheld remote, a Home Assistant dashboard or a [MASS](https://github.com/MrEcosse/MASS) display.
 
 ## Good to know
 
