@@ -331,7 +331,7 @@ those options and an automation that acts on it when it changes.
 ### Example: activities, Harmony-style
 
 Keep the activities of a room in an `input_select` helper (Off, Watch TV, Watch Blu-ray, Music) and let an automation, or
-a blueprint such as WHARP's Start Activity, start the activity when the helper changes: turn the devices on, switch the
+a blueprint such as [WHARP's Start Activity](https://github.com/MrEcosse/WHARP/blob/main/docs/start-activity-blueprint.md), start the activity when the helper changes: turn the devices on, switch the
 inputs, set the volume. Point a Selector grid at the helper, leave out `Off` if you have a separate power key, and every
 activity is one tap away on the wall. The key of the activity that is running stays lit, whether it was started from the
 panel, from a remote or by an automation.
@@ -345,6 +345,26 @@ panel, from a remote or by an automation.
 - The keys go grey while the entity is unavailable. Many TVs give no inputs while they are off; the tile then says there
   are no options to show until the TV is on.
 - Works on every board, the CYD included. Where a tile is small, it shows fewer options a page; give it more room.
+
+## As a WHARP remote
+
+[WHARP](https://github.com/MrEcosse/WHARP) (Wireless Home Assistant Remote Project) is an activity-based universal remote for Home Assistant, along
+the lines of a Logitech Harmony: an inexpensive Air Mouse remote, a phone dashboard, a Tessera panel or a
+[MASS](https://github.com/MrEcosse/MASS) display all press the same keys, and WHARP sends each key to the right device
+for the activity that is running.
+
+These tiles make a WHARP panel for the wall:
+
+- **Transport controls, D-pad, volume and channel controls, and number pad:** every key runs the room's WHARP
+  **Send Key** script with one WHARP key name, such as `script.wharp_lounge key=play_pause`. The panel never needs to
+  know which devices are in the room: change the TV, and only its Device Mapper changes in WHARP.
+- **Selector grid:** point it at WHARP's Activity Selector. Every activity is a key, the one that is on stays lit, and
+  a tap starts it, just as from the remote. No Send Key is needed.
+
+WHARP's own guide has the setup and the key text for every tile:
+[Tessera wall panels](https://github.com/MrEcosse/WHARP/blob/main/docs/software-remote.md#tessera-wall-panels). Make one Send Key script per room,
+with its **Default remote name** filled in: a key sends only one field, the `key`, so the script says which room's
+remote it is, as WHARP's dashboard cards do.
 
 ## Good to know
 
