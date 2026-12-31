@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- README: using the panel as a WHARP remote, with a link to WHARP's guide for Tessera panels. No change to
+  the tiles.
+
 ## 0.1.2
 
 - Transport controls: Eject shows the eject icon on a screen that has it among its own icons (Screen settings, Icons;
